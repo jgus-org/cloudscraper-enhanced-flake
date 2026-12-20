@@ -8,7 +8,6 @@ A Nix flake that provides [`cloudscraper_enhanced`](https://pypi.org/project/clo
 | ------------------ | --------------------------------------------------------------------------------------- |
 | `overlays.default` | `python3Packages.cloudscraper-enhanced`, built against the package set you apply it to. |
 
-Published for `x86_64-linux`, `aarch64-linux`, `x86_64-darwin`, and `aarch64-darwin`.
 
 ```nix
 pkgs = import nixpkgs {
@@ -24,6 +23,5 @@ The recipe resolves in your set, so the module is built for whichever interprete
 ## Requirements and notes
 
 - Upstream ships js2py as its default JavaScript interpreter. This module does not depend on js2py, so `interpreter="js2py"` fails with `ImportError` when the interpreter is loaded. The bundled pure-Python `native` interpreter (`create_scraper(interpreter="native")`) needs nothing extra; Node.js, ChakraCore, and V8 work if you supply those engines yourself.
-- The module's runtime dependencies — requests, requests-toolbelt, pyparsing, pyOpenSSL, pycryptodome, websocket-client, brotli, and certifi — are propagated from the set that carries the module.
 
 See [LICENSE.md](LICENSE.md) for licensing and copyright, and [NOTICE.md](NOTICE.md) for the terms of upstream and distributed artifacts.
